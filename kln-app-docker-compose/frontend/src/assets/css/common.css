@@ -1,0 +1,286 @@
+.common-container {
+    max-width: 800px;
+    margin: auto;
+    margin-top: 30px;
+    font-family: Verdana;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.back-icon {
+    width: 90px;
+    cursor: pointer;
+    transition: all .5s ease-out;
+  }
+
+.back-icon:hover {
+    transform: rotate(-90deg);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+h2, h3 {
+    color: #444;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fafafa;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px 15px;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background: #f0f0f0;
+}
+
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;  
+}
+
+.actions button {
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.actions .edit {
+    background: #2ecc71;
+    color: white;
+}
+  
+.actions .delete {
+    background: #e74c3c;
+    color: white;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.add-form input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+}
+
+.add-form button,
+.add-button-wrapper button {
+    background: #27ae60;
+    color: white;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-form select,
+.form-group select {
+    flex: 1;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+.table-text-input {
+    width: 95%;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    font-size: 0.95rem;
+}
+
+.add-button-wrapper {
+    display: flex;
+    margin-top: 20px;
+    justify-content: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.add-user-form {
+    margin-top: 10px;
+}
+
+.block {
+    margin: auto;
+    margin-bottom: 40px;
+    padding: 30px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.input_place {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+    margin-top: 15px;
+}
+
+input,
+select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: Verdana;
+    box-sizing: border-box;
+}
+
+.results-but {
+    background: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.select-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.select-buttons button {
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #eee !important;
+    color: black !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 0px;
+}
+
+.error-message {
+    color: #ff0000;
+    font-size: 12px;
+    margin-top: -3px;
+    margin-bottom: 0px;
+}
+
+.error-text {
+    color: red;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+
+.filters label {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+    font-size: 14px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters select,
+.filters input {
+    padding: 6px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.select-container {
+    position: relative;
+}
+.select-buttons {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+.select-buttons button {
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    background: #eee !important;
+    color: black !important;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.filters button {
+    align-self: flex-start;
+    padding: 8px 16px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.date-range {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+  
+.selects-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: spin 0.8s linear infinite;
+    vertical-align: middle;
+}
+
+@keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Шаблоны
+{% endblock %}
+
+{% block head %}
+    {# Vue.global.js moved to base.html #}
+{% endblock %}
+
+{% block body %}
+    <div id="templates" class="spinner-container">
+    <div class="spinner-overlay" v-show="loading">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Загрузка...</span>
+        </div>
+    </div>
+    <div class="table-responsive" v-if="templates">
+        <table class="table table-hover mt-2">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col" class="text-center">N</th>
+                <th scope="col">Шаблон</th>
+                <th scope="col">Пользователи</th>
+                <th scope="col"></th>
+                <th scope="col"></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="(template, index) in templates" :key="template.id">
+                <td class="text-center">%%index+1%%</td>
+                <td>
+                    <a :href="template.Order_URL"
+                       class="btn btn-secondary btn-sm">
+                        %%template.name%%
+                    </a>
+                </td>
+                <td>
+                    <ul class="list-group list-group-flush">
+                        <li v-if="template.users.length === 0" class="list-group-item p-0">
+                            <button class="btn btn-light btn-sm text-start w-100"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modal_template"
+                                    @click="set_modal(template.id)"
+                            >
+                                Назначить пользователей
+                            </button>
+                        </li>
+                        <li v-for="user in template.users" :key="user.id" class="list-group-item p-0">
+                            <button class="btn btn-light btn-sm text-start w-100"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modal_template"
+                                    @click="set_modal(template.id)"
+                            >
+                                %%user.name%%
+                            </button>
+                        </li>
+                    </ul>
+                </td>
+                <td class="text-center">
+                    <a :href="template.URL"
+                       class="btn btn-light btn-sm">
+                        <img src="{{ url_for ('static', filename='img/pencil-square.svg') }}" alt="Edit" width="16"
+                             height="16">
+                    </a>
+                    <button
+                            class="btn btn-light btn-sm"
+                            @click="duplicate_template(template.id)"
+                    >
+                        <img
+                                src="{{ url_for ('static', filename='img/copy.svg') }}"
+                                alt="Duplicate"
+                                width="16"
+                                height="16"
+                        >
+                    </button>
+                </td>
+                <td class="text-center">
+                    <button class="btn btn-custom-danger btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#confirmDeleteModalTemplates"
+                            @click="setDeleteItem('template', template.id, template.name)">-
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td colspan="4">
+                    <input type="text"
+                           class="form-control form-control-sm"
+                           v-model="new_template"
+                           @keyup.enter="add_template"
+                           placeholder="Введите название нового шаблона"
+                    >
+                </td>
+                <td class="text-center">
+                    <button class="btn btn-secondary btn-sm" @click="add_template">+</button>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+    <!-- Modal Select Users -->
+    <div class="modal fade" id="modal_template" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Пользователи для %%modal_template.name%%</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div v-for="user in modal_template.selected_users"
+                         :key="user.id"
+                         class="form-check mb-3"
+                    >
+                        <input
+                                class="form-check-input"
+                                type="checkbox"
+                                :value="user.id"
+                                :id="'flexCheckDefault_' + user.id"
+                                v-model="user.checked"
+                                @change="modify_users"
+                        >
+                        <label class="form-check-label" :for="'flexCheckDefault_' + user.id">
+                            %%user.name%%
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Universal Delete Confirmation Modal -->
+    <div class="modal fade" id="confirmDeleteModalTemplates" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-danger">Подтверждение удаления</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Вы уверены, что хотите удалить <b>"%%itemToDeleteName%%"</b> (ID: %%itemToDeleteId%%) из списка
+                    %%itemToDeleteTypeDisplay%%? Это действие необратимо.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-custom-danger" @click="confirmAndDelete()">Удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+    <script type='text/javascript' src="{{ url_for('static', filename='js/templates.js') }}"></script>
+{% endblock %}

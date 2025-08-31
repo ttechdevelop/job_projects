@@ -1,0 +1,66 @@
+.box:nth-child(1) { background: #2ecc71; }
+.box:nth-child(2) { background: #27ae60; }
+.box:nth-child(3) { background: #3498db; }
+.box:nth-child(4) { background: #2980b9; }
+.box:nth-child(5) { background: #2ecc71; }
+
+.wrapper {
+  margin: 0 auto;
+  max-width: 500px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.box {
+  width: 210px;
+  height: 210px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin: 5px;
+  padding: 0;
+  transition: all .5s ease-out;
+}
+
+.box-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.box-link img {
+  margin-bottom: 8px;
+}
+
+.box:hover {
+  transition: all .5s ease-out;
+  box-shadow: 7px 7px 5px 0px rgba(0,0,0,0.75);
+}
+
+a {
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: Verdana;
+  color: #fff;
+}
+
+img {
+  transform: scale(1);
+  transition: transform 0.3s ease-out;
+}
+
+img:hover {
+  transform: scale(1.1);
+}
+
+.red_text {
+  color: red;
+}

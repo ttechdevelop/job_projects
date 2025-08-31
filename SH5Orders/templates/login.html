@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{%block title%}{%endblock%}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.ico') }}">
+</head>
+
+<body class="login-container">
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100"> {# Added d-flex, justify-content-center, align-items-center, min-vh-100 #}
+    <div class="login-box bg-light rounded-4 shadow">
+        <h2 class="text-center fw-bold">Авторизация</h2>
+
+        <form method="POST">
+            <div class="mb-4">
+                <label for="inputLogin" class="form-label">Логин</label>
+                <input type="text" class="form-control form-control-lg" id="inputLogin" name="login" placeholder="Введите логин" required>
+            </div>
+            <div class="mb-4">
+                <label for="inputPassword3" class="form-label">Пароль</label>
+                <input type="password" class="form-control form-control-lg" id="inputPassword3" name="password" placeholder="Введите пароль" required>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-secondary btn-lg mt-4">Вход</button>
+            </div>
+        </form>
+        {% if text %}
+            <p class="mt-4 text-danger text-center fw-bold">{{text}}</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules
+frontend/node_modules
+*.log
+__pycache__/
+*.pyc
+.git
+.gitignore
+config.ini  
+frontend/dist

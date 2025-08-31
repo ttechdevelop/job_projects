@@ -1,0 +1,794 @@
+/* --- Общие стили и переменные --- */
+:root {
+  --primary-color: #F39C12; /* Яркий оранжевый */
+  --primary-color-dark: #E67E22; /* Более темный оранжевый для наведения мыши */
+  --text-color: #333; /* Темно-серый для основного текста */
+  --light-gray-color: #f4f4f4; /* Светло-серый для фона */
+  --border-color: #ddd; /* Цвет рамок */
+  --error-color: #e74c3c; /* Красный для ошибок */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--light-gray-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* --- Стили для страницы входа (login.html) --- */
+
+.login-container {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 40px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 10px;
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.login-container p {
+  margin-bottom: 25px;
+  color: #777;
+}
+
+.login-container input[type="tel"] {
+  width: 100%;
+  padding: 15px; /* Увеличение внутреннего отступа */
+  margin-bottom: 20px;
+  border: 2px solid var(--border-color); /* Рамка толще */
+  border-radius: 8px;
+  font-size: 18px; /* Увеличение шрифта */
+  text-align: center;
+  letter-spacing: 2px;
+  background-color: #fdfdfd;
+  transition: all 0.2s ease-in-out;
+}
+
+.login-container input[type="tel"]::placeholder {
+  color: #bbb;
+  letter-spacing: normal;
+}
+
+.login-container input[type="tel"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.2);
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-container button:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.login-container .error {
+  color: var(--error-color);
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+
+/* --- Стили для личного кабинета (personal_page.html) --- */
+
+.cabinet-container {
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.cabinet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  gap: 20px;
+}
+
+.info-block {
+  text-align: left;
+}
+
+.info-block label {
+  font-size: 14px;
+  color: #555;
+  display: block;
+}
+
+.phone-number {
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 18px;
+  margin-top: 5px;
+  background-color: #fafafa;
+}
+
+.coupons {
+  text-align: center;
+}
+
+.coupon-count {
+  border: 2px solid var(--primary-color);
+  background-color: #fff9f0;
+  padding: 8px 25px;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 5px;
+  color: var(--primary-color-dark);
+  border-radius: 5px;
+}
+
+.coupons small {
+  color: #777;
+  font-size: 12px;
+}
+
+.history h3 {
+  text-align: left;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 15px 5px;
+  transition: background-color 0.2s;
+}
+
+.history-item:hover {
+    background-color: #f9f9f9;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.dish-icons {
+  flex-grow: 1;
+  text-align: left;
+}
+
+.dish-icon {
+  font-size: 24px;
+  color: var(--primary-color);
+  margin-right: 5px;
+  cursor: help;
+}
+
+.purchase-time {
+  min-width: 60px;
+  text-align: center;
+  color: #555;
+}
+
+.purchase-date {
+  min-width: 100px;
+  text-align: right;
+  font-weight: 500;
+}
+
+.logout-link {
+  display: block;
+  width: fit-content;
+  margin: 30px auto 0;
+  color: #777;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+
+.logout-link:hover {
+  color: var(--primary-color-dark);
+  border-color: var(--primary-color-dark);
+  background-color: #fff9f0;
+}
+
+/* --- Адаптивность (для мобильных устройств) --- */
+@media (max-width: 600px) {
+  .container {
+    margin: 10px auto;
+    padding: 10px;
+  }
+  
+  .login-container {
+    margin: 20px auto;
+    padding: 20px;
+  }
+  
+  .cabinet-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .info-block {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* --- Стили для меню --- */
+.menu-toggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 30px;
+    height: 24px;
+    cursor: pointer;
+    z-index: 1001; /* Поверх всего */
+}
+
+.menu-toggle span {
+    display: block;
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    background: var(--text-color);
+    border-radius: 3px;
+    opacity: 1;
+    left: 0;
+    transition: .25s ease-in-out;
+}
+
+.menu-toggle span:nth-child(1) { top: 0px; }
+.menu-toggle span:nth-child(2) { top: 10px; }
+.menu-toggle span:nth-child(3) { top: 20px; }
+
+.menu-toggle.active span:nth-child(1) {
+    top: 10px;
+    transform: rotate(135deg);
+}
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+    left: -60px;
+}
+.menu-toggle.active span:nth-child(3) {
+    top: 10px;
+    transform: rotate(-135deg);
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    padding-top: 80px;
+    transform: translateX(-100%);
+    transition: transform .3s ease-in-out;
+    z-index: 1000;
+}
+
+.main-menu.active {
+    transform: translateX(0);
+}
+
+.main-menu ul {
+    list-style: none;
+}
+
+.main-menu ul li a {
+    display: block;
+    padding: 15px 30px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 18px;
+    transition: background-color .2s;
+}
+
+.main-menu ul li a:hover {
+    background-color: var(--light-gray-color);
+    color: var(--primary-color-dark);
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease-in-out, visibility .3s ease-in-out;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Стили для таблицы купонов (используем классы Bootstrap) */
+.table {
+    margin-top: 20px;
+}
+.badge {
+    font-size: .85em;
+}
+
+/* --- Стили для карточек купонов --- */
+.coupons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Увеличение расстояния между карточками */
+}
+
+.coupon-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    border: 2px solid var(--primary-color);
+    border-radius: 12px; /* Скругленные углы */
+    background-color: #fff;
+    transition: box-shadow 0.2s;
+    overflow: hidden;
+    width: 100%;
+}
+
+.coupon-card:hover {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.coupon-icon {
+    font-size: 42px; /* Увеличение иконки */
+    padding: 0 25px;
+    background-color: #fff9f0;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    border-right: 1px dashed var(--border-color);
+}
+
+.coupon-details {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.coupon-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.coupon-id {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--primary-color-dark);
+}
+
+.coupon-body {
+    font-size: 14px;
+    display: grid; /* Используем grid для красивого выравнивания */
+    grid-template-columns: auto 1fr;
+    gap: 8px 15px;
+}
+.coupon-body span { color: #555; }
+.coupon-body strong { color: var(--text-color); }
+
+/* ---- СТИЛИ ДЛЯ ТАЙМЕРА ---- */
+.coupon-timer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 30px;
+    text-align: center;
+    background-color: #fafafa;
+    border-left: 1px dashed var(--border-color);
+    min-width: 150px; /* Увеличим минимальную ширину */
+}
+
+.timer-label {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.timer-value {
+    display: flex;
+    gap: 8px; /* Расстояние между блоками таймера */
+    font-weight: bold;
+    color: var(--primary-color-dark);
+}
+
+.timer-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timer-part .value {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.timer-part .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #999;
+}
+
+
+/* Стили для неактивных/использованных купонов */
+.coupon-inactive {
+    border-color: var(--border-color);
+    background-color: #f9f9f9;
+    color: #aaa;
+}
+.coupon-inactive .coupon-header,
+.coupon-inactive .coupon-icon,
+.coupon-inactive .coupon-timer {
+    background-color: #f1f1f1;
+}
+.coupon-inactive .coupon-id,
+.coupon-inactive .timer-value {
+    color: #999;
+}
+.coupon-inactive .coupon-body,
+.coupon-inactive .coupon-body strong,
+.coupon-inactive .coupon-body span {
+    color: #aaa;
+    text-decoration: line-through;
+}
+.coupon-inactive .badge {
+    opacity: 0.7;
+}
+
+/* --- СТИЛИ ДЛЯ МОБИЛЬНОЙ ПРОКРУТКИ --- */
+.coupon-scrollable-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .coupon-card {
+        /* Включаем горизонтальную прокрутку, если контент не помещается */
+        overflow-x: auto;
+        /* Убираем выравнивание, т.к. контент теперь шире родителя */
+        align-items: initial;
+    }
+    
+    /* Скрываем скроллбар (опционально, но выглядит лучше) */
+    .coupon-card::-webkit-scrollbar {
+        display: none;
+    }
+    .coupon-card {
+        -ms-overflow-style: none;  /* IE и Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+
+    .coupon-scrollable-content {
+        /* Задаем минимальную ширину, чтобы контент не сжимался */
+        min-width: 450px; 
+    }
+    
+    .coupon-details {
+        min-width: 200px; /* Фиксируем ширину блока с датами */
+    }
+    .coupon-timer {
+        min-width: 120px; /* Фиксируем ширину таймера */
+
+    }
+}
+
+/* --- ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ АДАПТИВНОСТИ КУПОНОВ --- */
+
+@media (max-width: 600px) {
+    /* Это правило сработает только на экранах телефонов */
+
+    .coupon-card {
+        /* 1. Выравниваем дочерние элементы по высоте, 
+              чтобы они были одинаковыми */
+        align-items: stretch;
+    }
+    
+    .coupon-details {
+        /* 2. Добавляем небольшой отступ справа, 
+              чтобы таймер не "прилипал" */
+        margin-right: 5px;
+        flex-shrink: 0;
+    }
+
+    .coupon-timer {
+        /* 3. Делаем так, чтобы таймер занимал больше места по высоте,
+              выравнивая его содержимое по центру */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-width: 180px;
+    }
+}
+
+/* 1. Внешний контейнер для позиционирования (без изменений) */
+.coupon-icon {
+    font-size: initial;
+    border-right: none;
+    width: 110px;
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    padding: 0 15px;
+}
+
+/* 2. Стилизуем РАМКУ (div.coupon-image-wrapper) */
+.coupon-image-wrapper {
+    /* Задаем размер РАМКИ */
+    width: 57px;
+    height: 57px;
+    /* Закругляем углы */
+    border-radius: 12px;
+    /* Прячем части картинки, которые вылезут за пределы */
+    overflow: hidden; 
+    /* Добавляем тень для объема */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    /* Нужно для правильного позиционирования картинки внутри */
+    position: relative;
+    
+    background-color: #000000;
+}
+
+/* 3. Стилизуем саму КАРТИНКУ внутри рамки */
+.coupon-image-wrapper img {
+
+    width: 175%; 
+    height: 175%;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    object-fit: cover;
+}
+
+
+/* 4. Стили для неактивного состояния */
+.coupon-inactive .coupon-image-wrapper {
+    /* Меняем фон РАМКИ на серый */
+    background-color: #f1f1f1;
+}
+
+.coupon-inactive .coupon-image-wrapper img {
+    /* Делаем КАРТИНКУ черно-белой */
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+
+/* --- Стили для пагинации и кнопки "Выйти" --- */
+
+/* 
+   Возвращаем старый стиль для кнопки "Выйти", 
+   которая теперь снова находится внизу страницы.
+   Убедитесь, что этот блок стилей существует и активен.
+*/
+.logout-link {
+  display: block;
+  width: fit-content;
+  margin: 30px auto 0;
+  color: #777;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  transition: all 0.2s;
+}
+.logout-link:hover {
+  color: var(--primary-color-dark);
+  border-color: var(--primary-color-dark);
+  background-color: #fff9f0;
+}
+
+
+/* Контейнер для заголовка истории и пагинации */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.history-header h3 {
+    margin-bottom: 0; /* Убираем лишний отступ у заголовка */
+}
+
+
+/* Контейнер пагинации */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Стили для стрелок (НОВЫЙ, УЛУЧШЕННЫЙ ВАРИАНТ) */
+.pagination-arrow {
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    width: 32px; 
+    height: 32px;
+    background-color: #f0f0f0; 
+    border: 1px solid transparent; 
+    border-radius: 8px; 
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px; 
+    transition: all 0.2s ease-in-out;
+}
+.pagination-arrow:hover {
+    background-color: var(--primary-color-dark); 
+    color: #fff;
+    border-color: transparent;
+}
+/* Стили для неактивной стрелки (НОВЫЙ ВАРИАНТ) */
+.pagination-arrow.disabled {
+    color: #ccc;
+    background-color: #f9f9f9; 
+    cursor: not-allowed;
+    border-color: transparent;
+}
+/* Убираем эффект наведения для неактивной стрелки */
+.pagination-arrow.disabled:hover {
+    background-color: #f9f9f9;
+    color: #ccc;
+}
+
+
+/* Номер страницы */
+.page-number {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Контейнер для списка, чтобы отделить его от пагинации */
+.history-list {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* --- Стили для чекбокса согласия --- */
+
+.consent-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 14px;
+    color: #555;
+}
+
+.consent-group input[type="checkbox"] {
+    /* Увеличиваем размер чекбокса */
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0; /* Запрещаем сжиматься */
+}
+
+.consent-group label {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.consent-group a {
+    color: var(--primary-color-dark);
+    text-decoration: none;
+}
+.consent-group a:hover {
+    text-decoration: underline;
+}
+
+
+/* --- Стили для страницы с юридическим документом --- */
+
+.legal-document-container {
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    line-height: 1.7;
+}
+
+.legal-document-container h1 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+}
+
+.legal-document-container h2 {
+    font-size: 20px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: var(--primary-color-dark);
+}
+
+.legal-document-container p, 
+.legal-document-container li {
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.legal-document-container ul {
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.legal-document-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+.legal-document-container th, 
+.legal-document-container td {
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    text-align: left;
+}
+.legal-document-container th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+}
+.back-link:hover {
+    text-decoration: underline;
+}

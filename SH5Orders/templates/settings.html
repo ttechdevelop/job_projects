@@ -1,0 +1,390 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Настройки
+{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <div class="accordion accordion-flush" id="accordionFlush">
+        <div id="goods" class="accordion-item shadow-sm">
+            <h2 class="accordion-header" id="flush-headingOne">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                    <span class="fw-bold">Товары</span>
+                </button>
+            </h2>
+            <div id="flush-collapseOne"
+                 class="accordion-collapse collapse"
+                 aria-labelledby="flush-headingOne"
+                 data-bs-parent="#accordionFlush"
+            >
+                <div class="accordion-body spinner-container">
+                    <div class="spinner-overlay" v-show="loading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-3" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        
+                        <div class="d-flex flex-column">
+                            <button class="btn btn-custom-success btn-sm mb-1" @click="UpdateGoods()" :disabled="isUpdating">Обновить Товары</button>
+                            <small class="text-muted text-center">Обновлено: %% getLastUpdate('goods') %%</small>
+                        </div>
+
+                        <div class="d-flex flex-column">
+                            <button class="btn btn-custom-success btn-sm mb-1" @click="UpdateMUnits()" :disabled="isUpdating">Обновить Ед. Измерения</button>
+                            <small class="text-muted text-center">Обновлено: %% getLastUpdate('measure_units') %%</small>
+                        </div>
+                        
+                        <div class="d-flex flex-column">
+                            <button class="btn btn-custom-success btn-sm mb-1" @click="UpdateCategories()" :disabled="isUpdating">Обновить Категории</button>
+                            <small class="text-muted text-center">Обновлено: %% getLastUpdate('categories') %%</small>
+                        </div>
+
+                        <div class="d-flex flex-column">
+                            <button class="btn btn-custom-success btn-sm mb-1" @click="UpdateSaleUnits()" :disabled="isUpdating">Обновить Места реализации</button>
+                            <small class="text-muted text-center">Обновлено: %% getLastUpdate('sale_units') %%</small>
+                        </div>
+
+                        <div class="d-flex flex-column">
+                            <button class="btn btn-custom-success btn-sm mb-1" @click="UpdateDivisions()" :disabled="isUpdating">Обновить Отделы</button>
+                            <small class="text-muted text-center">Обновлено: %% getLastUpdate('divisions') %%</small>
+                        </div>
+
+                        <div class="d-flex flex-column">
+                            <button class="btn btn-custom-success btn-sm mb-1" @click="UpdateDepartments()" :disabled="isUpdating">Обновить Подразделения</button>
+                            <small class="text-muted text-center">Обновлено: %% getLastUpdate('departments') %%</small>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="users" class="accordion-item shadow-sm">
+            <h2 class="accordion-header" id="flush-headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                    <span class="fw-bold">Пользователи</span>
+                </button>
+            </h2>
+            <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo"
+                 data-bs-parent="#accordionFlush">
+                <div class="accordion-body spinner-container">
+                    <div class="spinner-overlay" v-show="loading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" v-if="users">
+                        <table class="table table-striped table-hover mt-2">
+                            <thead class="table-dark">
+                            <tr>
+                                <th scope="col" class="text-center">N</th>
+                                <th scope="col">Пользователь</th>
+                                <th scope="col">Пароль</th>
+                                <th scope="col">Роль</th>
+                                <th scope="col">Шаблоны</th>
+                                <th scope="col"></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="(user, index) in users" :key="user.id">
+                                <td class="text-center">%%index+1%%</td>
+                                <td>
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           :name="user.id"
+                                           :id="'name_' + user.id"
+                                           v-model="user.name"
+                                           @keyup.enter="edit_name"
+                                           @blur="edit_name"
+                                    >
+                                </td>
+                                <td>
+                                    <!-- MODIFIED: Removed @blur event -->
+                                    <input type="password"
+                                           class="form-control form-control-sm"
+                                           :name="user.id"
+                                           :id="'password_' + user.id"
+                                           v-model="user.password"
+                                           @keyup.enter="edit_password(user)"
+                                           placeholder="Новый пароль и Enter"
+                                    >
+                                </td>
+                                <td>
+                                    <select
+                                            class="form-select form-select-sm"
+                                            :id="'role_' + user.id"
+                                            v-model="user.role.id"
+                                            @change="edit_user_role(user.id, user.role.id)"
+                                    >
+                                        <option v-for="role in roles" :value="role.id" :key="role.id">
+                                            %%role.name%%
+                                        </option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item p-0" v-for="template in user.templates"
+                                            :key="template.id">
+                                            <button class="btn btn-light btn-sm text-start w-100">
+                                                %%template.name%%
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-custom-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#confirmDeleteModalUsers"
+                                            @click="setDeleteItem('user', user.id, user.name)">-
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td colspan="5">
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           v-model="new_user"
+                                           @keyup.enter="add_user"
+                                           placeholder="Введите имя нового пользователя"
+                                    >
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-secondary btn-sm" @click="add_user">+</button>
+                                </td>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade" id="confirmDeleteModalUsers" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-bold text-danger">Подтверждение удаления</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            Вы уверены, что хотите удалить <b>"%%itemToDeleteName%%"</b> (ID: %%itemToDeleteId%%) из
+                            списка %%itemToDeleteTypeDisplay%%? Это действие необратимо.
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                            <button type="button" class="btn btn-custom-danger" @click="confirmAndDelete()">Удалить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="roles" class="accordion-item shadow-sm">
+            <h2 class="accordion-header" id="flush-headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseThree" aria-expanded="false"
+                        aria-controls="flush-collapseThree">
+                    <span class="fw-bold">Роли Пользователей</span>
+                </button>
+            </h2>
+            <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree"
+                 data-bs-parent="#accordionFlush">
+                <div class="accordion-body spinner-container">
+                    <div class="spinner-overlay" v-show="loading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" v-if="roles">
+                        <table class="table table-striped table-hover mt-2">
+                            <thead class="table-dark">
+                            <tr>
+                                <th scope="col" class="text-center">N</th>
+                                <th scope="col">Роль</th>
+                                <th scope="col"></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="(role, index) in roles" :key="role.id">
+                                <td class="text-center">%%index+1%%</td>
+                                <td>
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           :name="role.id"
+                                           v-model="role.name"
+                                           @blur="edit_role"
+                                           @keyup.enter="edit_role"
+                                    >
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-custom-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#confirmDeleteModalRoles" {# Уникальный ID #}
+                                            @click="setDeleteItem('role', role.id, role.name)">-
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td colspan="2">
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           v-model="new_role"
+                                           @keyup.enter="add_role"
+                                    >
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-secondary btn-sm" @click="add_role">+</button>
+                                </td>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {# NEW: Universal Delete Confirmation Modal for ROLES APP #}
+            <div class="modal fade" id="confirmDeleteModalRoles" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-bold text-danger">Подтверждение удаления</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            Вы уверены, что хотите удалить <b>"%%itemToDeleteName%%"</b> (ID: %%itemToDeleteId%%) из
+                            списка %%itemToDeleteTypeDisplay%%? Это действие необратимо.
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                            <button type="button" class="btn btn-custom-danger" @click="confirmAndDelete()">Удалить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="notifications" class="accordion-item shadow-sm">
+            <h2 class="accordion-header" id="flush-headingFour">
+                <button class="accordion-button collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#flush-collapseFour"
+                        aria-expanded="false"
+                        aria-controls="flush-collapseFour"
+                >
+                    <span class="fw-bold">Уведомления в телеграмм</span>
+                </button>
+            </h2>
+            <div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour"
+                 data-bs-parent="#accordionFlush">
+                <div class="accordion-body spinner-container">
+                    <div class="spinner-overlay" v-show="loading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Загрузка...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" v-if="channels">
+                        <table class="table table-striped table-hover mt-2">
+                            <thead class="table-dark">
+                            <tr>
+                                <th scope="col" class="text-center"></th>
+                                <th scope="col">id</th>
+                                <th scope="col">Канал</th>
+                                <th scope="col">Поставщики</th>
+                                <th scope="col"></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="(channel, index) in channels" :key="channel.channel_id">
+                                <td class="text-center">%%index+1%%</td>
+                                <td>
+                                    %%channel.channel_id%%
+                                </td>
+                                <td>
+                                    %%channel.channel_name%%
+                                </td>
+                                <td class="text-center">
+                                    <ul class="list-group list-group-flush">
+                                        <li v-if="channel.departments.length === 0" class="list-group-item p-0">
+                                            <button class="btn btn-light btn-sm text-start w-100"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal_departments"
+                                                    @click="set_modal_departments(channel.channel_id)"
+                                            >
+                                                Выбрать поставщиков
+                                            </button>
+                                        </li>
+                                        <li v-for="department in channel.departments" :key="department.department_id"
+                                            class="list-group-item p-0">
+                                            <button class="btn btn-light btn-sm text-start w-100"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modal_departments"
+                                                    @click="set_modal_departments(channel.channel_id)"
+                                            >
+                                                %%department.name%%
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </td>
+                                <td>
+                                    <button class="btn btn-custom-danger btn-sm"
+                                            @click="delete_channel(channel.channel_id)">-
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Select Departments -->
+            <div class="modal fade" id="modal_departments" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-bold">Поставщики для %%modal_channel.channel_name%%</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div v-for="department in modal_channel.selected_departments"
+                                 :key="department.department_id"
+                                 class="form-check mb-3"
+                            >
+                                <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        :value="department.department_id"
+                                        :id="'flexCheckDefault_' + department.department_id"
+                                        v-model="department.checked"
+                                        @change="modify_departments"
+                                >
+                                <label class="form-check-label" :for="'flexCheckDefault_' + department.department_id">
+                                    %%department.name%%
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                Закрыть
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+    <script type='text/javascript' src="{{ url_for('static', filename='js/settings_users.js') }}"></script>
+    <script type='text/javascript' src="{{ url_for('static', filename='js/settings_goods.js') }}"></script>
+    <script type='text/javascript' src="{{ url_for('static', filename='js/settings_roles.js') }}"></script>
+    <script type='text/javascript' src="{{ url_for('static',filename='js/settings_notifications.js') }}"></script>
+{% endblock %}

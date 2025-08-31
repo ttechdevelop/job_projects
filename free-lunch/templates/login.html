@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="login-container">
+    <h2>Ланч в подарок 🎁</h2>
+    <p>Введите ваш номер телефона для входа</p>
+    
+    <form action="{{ url_for('login_page') }}" method="POST">
+        <input type="tel" name="phone_number" id="phone-input" 
+               placeholder="+7 (___) ___-__-__" autocomplete="off">
+        
+        {% if show_consent %}
+        <div class="consent-group">
+    <input type="checkbox" name="consent" id="consent-checkbox" value="yes" required>
+    <label for="consent-checkbox">
+        Я даю согласие на 
+        <a href="{{ url_for('privacy_policy_page') }}" target="_blank">обработку персональных данных</a>
+    </label>
+</div>
+        {% endif %}
+        
+        <button type="submit">Войти</button>
+    </form>
+    
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/login-mask.js') }}"></script>
+{% endblock %}

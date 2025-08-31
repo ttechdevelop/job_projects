@@ -1,0 +1,282 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Шаблон
+{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <div id="template" class="spinner-container">
+        <div class="spinner-overlay" v-show="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Загрузка...</span>
+            </div>
+        </div>
+
+        <div v-show="!loading">
+            <div class="main-content-card mb-4">
+                <input
+                        type="text"
+                        class="form-control"
+                        id="template_name"
+                        v-model="template.name"
+                        @blur="edit_template_name"
+                        @keyup.enter="edit_template_name"
+                >
+            </div>
+            <div class="main-content-card mb-4">
+                <h3 class="mb-3">Заказчик</h3>
+                <div class="form-section-fixed-width">
+                    <div class="mb-3">
+                        <label for="department-select" class="form-label d-block mb-2">Подразделение</label>
+                        <div class="input-group">
+                            <span class="input-group-text form-field-label">Подразделение</span>
+                            <select class="form-select" id="department-select" v-model="template.department_id" @change="set_department()">
+                                <option v-if="departs.length === 0" value="">Загрузка...</option>
+                                <option v-for="depart in departs" :value="depart.rid" :key="depart.rid">%%depart.name%%</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="sunit-select" class="form-label d-block mb-2">Место реализации</label>
+                        <div class="input-group">
+                            <span class="input-group-text form-field-label">Место реализации</span>
+                            <select class="form-select" id="sunit-select" v-model="template.sunit_id" @change="set_sunit()">
+                                <option v-if="sunits.length === 0" value="">Загрузка...</option>
+                                <option v-for="sunit in sunits" :value="sunit.rid" :key="sunit.rid">%%sunit.name%%</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content-card mb-4">
+                <h3 class="mb-3">Товары</h3>
+                
+                <!-- Блок 1: Фильтры и выбор количества -->
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+                    <!-- Группа фильтров слева -->
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="filter-group">
+                            <label for="categoryFilter" class="form-label">Фильтр по категории</label>
+                            <select id="categoryFilter" class="form-select" v-model="selectedCategory">
+                                <option value="all">Все категории</option>
+                                <option v-for="category in uniqueCategories" :key="category" :value="category">%% category %%</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="supplierFilter" class="form-label">Фильтр по поставщику</label>
+                            <select id="supplierFilter" class="form-select" v-model="selectedSupplier">
+                                <option value="all">Все поставщики</option>
+                                <option v-for="supplier in uniqueSuppliers" :key="supplier.rid" :value="supplier.rid">%% supplier.name %%</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Выбор количества элементов справа -->
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="itemsPerPage" class="form-label mb-0 text-nowrap">Показывать по:</label>
+                        <select id="itemsPerPage" class="form-select" v-model.number="itemsPerPage" style="width: auto;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="500">500</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Блок 2: Верхняя пагинация -->
+                <nav aria-label="Page navigation" class="mb-3 d-flex justify-content-center" v-if="totalPages > 1">
+                    <ul class="pagination">
+                        <li class="page-item" :class="{ disabled: currentPage === 1 }">
+                            <a class="page-link" href="#" @click.prevent="prevPage()">« Назад</a>
+                        </li>
+                        <li class="page-item pagination-input-container">
+                            <input 
+                                type="number" 
+                                class="form-control form-control-sm text-center"
+                                :value="currentPage"
+                                @focus="$event.target.select()"
+                                @blur="handlePageInput($event.target.value)"
+                                @keyup.enter="handlePageInput($event.target.value); $event.target.blur()"
+                                min="1"
+                                :max="totalPages"
+                            >
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">из %% totalPages %%</span>
+                        </li>
+                        <li class="page-item" :class="{ disabled: currentPage >= totalPages }">
+                            <a class="page-link" href="#" @click.prevent="nextPage()">Вперед »</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="table-responsive table-responsive-cards">
+                    <table class="table table-hover table-sm w-auto">
+                        <thead class="table-dark sticky-table-header">
+                        <tr>
+                            <th scope="col" class="col-item-id">Артикул</th>
+                            <th scope="col" class="col-item-category" @click="sortBy('group_name')" style="cursor: pointer;">Категория <span v-if="sortKey === 'group_name'">%% sortAsc ? '▲' : '▼' %%</span></th>
+                            <th scope="col" class="col-item-name" @click="sortBy('name')" style="cursor: pointer;">Товар <span v-if="sortKey === 'name'">%% sortAsc ? '▲' : '▼' %%</span></th>
+                            <th scope="col" class="col-quantity">К-во</th>
+                            <th scope="col" class="col-munit">Ед.Изм.</th>
+                            <th scope="col" class="col-supplier" @click="sortBy('department_name')" style="cursor: pointer;">Поставщик <span v-if="sortKey === 'department_name'">%% sortAsc ? '▲' : '▼' %%</span></th>
+                            <th scope="col" class="col-actions"></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="(item, index) in paginatedItems" :key="item.id"
+                            :class="{'table-danger': !item.amount || item.amount <= 0 || !item.department_id, 'table-row-checked': item.checked }">
+                            <td class="align-middle col-item-id">%%item.goods_id%%</td>
+                            <td class="align-middle col-item-category">%%item.group_name%%</td>
+                            <td class="align-middle col-item-name">%%item.name%%</td>
+                            <td class="col-quantity">
+                                <input type="number" min="1" step="1" class="form-control" v-model.number="item.amount" placeholder="Количество" @blur="formatAmount(item); edit_item(item.id)">
+                            </td>
+                            <td class="col-munit">
+                                <select class="form-select" v-model="item.munit_id" @change="edit_item(item.id)">
+                                    <option v-for="munit in item.munits" :value="munit.rid">%%munit.name%%</option>
+                                </select>
+                            </td>
+                            <td class="col-supplier">
+                                <div class="autocomplete-container">
+                                    <div class="input-group">
+                                        <input type="text"
+                                            class="form-control"
+                                            v-model="item.supplierSearch"
+                                            @input="handleSupplierInput(item, $event.target.value)"
+                                            @focus="showSuggestions(item)"
+                                            @blur="hideSuggestions(item)"
+                                            @keydown.down.prevent="navigateSuggestions(item, 'down')"
+                                            @keydown.up.prevent="navigateSuggestions(item, 'up')"
+                                            @keydown.enter.prevent="selectSuggestion(item, item.suggestionIndex)"
+                                            placeholder="Выберите поставщика...">
+                                        <button class="btn btn-light dropdown-toggle" type="button" @mousedown.prevent="toggleSuggestions(item)"></button>
+                                    </div>
+                                    <ul class="list-group autocomplete-results" v-if="item.showSuggestions && filteredSuppliers(item.supplierSearch).length">
+                                        <li v-for="(supplier, idx) in filteredSuppliers(item.supplierSearch)"
+                                            :key="supplier.rid"
+                                            class="list-group-item list-group-item-action"
+                                            :class="{ 'active': idx === item.suggestionIndex }"
+                                            @mousedown.prevent="selectSupplier(item, supplier)">
+                                            %% supplier.name %%
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                            <td class="text-center align-middle col-actions">
+                                <button class="btn btn-custom-danger btn-sm" data-bs-toggle="modal" data-bs-target="#confirmDeleteModalTemplateItems" @click="setDeleteItem('item', item.id, item.name)">-</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <nav aria-label="Page navigation" class="mt-4 d-flex justify-content-center" v-if="totalPages > 1">
+                    <ul class="pagination">
+                        <li class="page-item" :class="{ disabled: currentPage === 1 }">
+                            <a class="page-link" href="#" @click.prevent="prevPage()">« Назад</a>
+                        </li>
+                        <li class="page-item pagination-input-container">
+                            <input 
+                                type="number" 
+                                class="form-control form-control-sm text-center"
+                                :value="currentPage"
+                                @focus="$event.target.select()"
+                                @blur="handlePageInput($event.target.value)"
+                                @keyup.enter="handlePageInput($event.target.value); $event.target.blur()"
+                                min="1"
+                                :max="totalPages"
+                            >
+                        </li>
+                        <li class="page-item disabled">
+                            <span class="page-link">из %% totalPages %%</span>
+                        </li>
+                        <li class="page-item" :class="{ disabled: currentPage >= totalPages }">
+                            <a class="page-link" href="#" @click.prevent="nextPage()">Вперед »</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            <div class="desktop-sticky-panel">
+                <div class="main-content-card">
+                    <h4 class="mb-3">Добавить новый товар</h4>
+                    <div class="d-flex align-items-center mb-3">
+                        <button type="button" class="btn btn-light" @click="triggerFileUpload">
+                            <img src="{{ url_for ('static', filename='img/upload.svg') }}" alt="upload" class="me-2">
+                            Загрузить из файла...
+                        </button>
+                        <input type="file" ref="fileInput" @change="handleFileUpload" class="d-none">
+                        <div v-if="fileToUpload" class="d-flex align-items-center ms-3">
+                            <span class="text-muted text-truncate" style="max-width: 200px;">%% fileToUpload.name %%</span>
+                            <button class="btn btn-secondary btn-sm ms-2" @click="uploadTemplateFile()">Отправить</button>
+                            <button class="btn btn-close ms-2" @click="clearFileSelection" aria-label="Clear selection"></button>
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" v-model="ignoreUploadErrors" id="ignoreErrorsCheck">
+                        <label class="form-check-label" for="ignoreErrorsCheck">
+                            Пропускать строки с ошибками при загрузке
+                        </label>
+                    </div>
+                    <div class="row g-3 align-items-end">
+                       <div class="col-md-2 col-sm-4">
+                            <label for="new-item-good-rid" class="form-label">Артикул</label>
+                            <input type="number" class="form-control" id="new-item-good-rid" v-model.number="new_item.good_rid" @change="get_good(new_item.good_rid)" placeholder="Введите артикул">
+                        </div>
+                        <div class="col-md-3 col-sm-8">
+                            <label class="form-label d-block invisible">Товар</label>
+                            <span class="form-control text-truncate d-block text-start">%%new_item.good?.name || 'Название товара'%%</span>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <label for="new-item-amount-add" class="form-label">К-во</label>
+                            <input type="number" min="1" step="1" class="form-control" id="new-item-amount-add" v-model.number="new_item.amount" placeholder="Количество">
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <label class="form-label d-block invisible">Ед. изм.</label>
+                            <select class="form-select" v-model="new_item.good.measure_rid">
+                                <option v-for="munit in new_item?.good?.munits" :value="munit.rid">%%munit.name%%</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2 col-sm-4">
+                            <label for="new-item-department" class="form-label">Поставщик</label>
+                            <select class="form-select" id="new-item-department" v-model="new_item.department_id">
+                                <option :value="undefined" disabled>Выберите...</option>
+                                <option v-if="departs.length === 0" value="">Загрузка...</option>
+                                <option v-for="depart in departs" :value="depart.rid" :key="depart.rid">%%depart.name%%</option>
+                            </select>
+                        </div>
+                        <div class="col-md-1 col-sm-auto">
+                            <button class="btn btn-secondary btn-lg d-block w-100" @click="add_item" :disabled="isItemsTableInvalid || isNewItemFormInvalid">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="confirmDeleteModalTemplateItems" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold text-danger">Подтверждение удаления</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Вы уверены, что хотите удалить <b>"%%itemToDeleteName%%"</b> (ID: %%itemToDeleteId%%) из списка %%itemToDeleteTypeDisplay%%? Это действие необратимо.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="button" class="btn btn-custom-danger" @click="confirmAndDelete()">Удалить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+    <script type='text/javascript' src="{{ url_for('static', filename='js/template.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Заявка
+{% endblock %}
+
+{% block body_class %}body-with-sticky-footer{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+<div id="order" class="spinner-container">
+    <div class="spinner-overlay" v-show="loading">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div v-if="!loading">
+        <div class="main-content-card mb-4">
+            <h3 class="mb-3">Заказчик</h3>
+            <div class="form-section-fixed-width">
+                <div class="mb-3">
+                    <label class="form-label d-block mb-2">Подразделение</label>
+                    <div class="input-group">
+                        <div class="input-group-text flex-grow-1 form-field-label">Подразделение</div>
+                        <div class="form-control text-truncate">%%template.department_name%%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block mb-2">Место реализации</label>
+                    <div class="input-group">
+                        <div class="input-group-text flex-grow-1 form-field-label">Место реализации</div>
+                        <div class="form-control text-truncate">%%template.sunit_name%%</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="inputComment" class="form-label d-block mb-2">Комментарий</label>
+                    <div class="input-group">
+                        <span class="input-group-text form-field-label">Комментарий</span>
+                        <textarea id="inputComment" class="form-control comment-textarea" v-model="comment" rows="5" placeholder="Введите ваш комментарий..."></textarea>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="inputDate" class="form-label d-block mb-2">Дата</label>
+                    <div class="input-group">
+                        <span class="input-group-text form-field-label">Дата</span>
+                        <input type="date" id="inputDate" class="form-control" v-model="date">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content-card">
+            <h3 class="mb-3">Товары</h3>
+
+            <!-- Блок 1: Фильтры и выбор количества -->
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+                <!-- Группа фильтров слева -->
+                <div class="d-flex flex-wrap gap-3">
+                    <div class="filter-group">
+                        <label for="categoryFilter" class="form-label">Фильтр по категории</label>
+                        <select id="categoryFilter" class="form-select" v-model="selectedCategory">
+                            <option value="all">Все категории</option>
+                            <option v-for="category in uniqueCategories" :key="category" :value="category">%% category %%</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="supplierFilter" class="form-label">Фильтр по поставщику</label>
+                        <select id="supplierFilter" class="form-select" v-model="selectedSupplier">
+                            <option value="all">Все поставщики</option>
+                            <option v-for="supplier in uniqueSuppliers" :key="supplier" :value="supplier">%% supplier %%</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Выбор количества элементов справа -->
+                <div class="d-flex align-items-center gap-2">
+                    <label for="itemsPerPage" class="form-label mb-0 text-nowrap">Показывать по:</label>
+                    <select id="itemsPerPage" class="form-select" v-model.number="itemsPerPage" style="width: auto;">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                        <option value="500">500</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Блок 2: Верхняя пагинация -->
+            <nav aria-label="Page navigation" class="mb-3 d-flex justify-content-center" v-if="totalPages > 1">
+                <ul class="pagination">
+                    <li class="page-item" :class="{ disabled: currentPage === 1 }">
+                        <a class="page-link" href="#" @click.prevent="prevPage()">« Назад</a>
+                    </li>
+                    <li class="page-item pagination-input-container">
+                        <input 
+                            type="number" 
+                            class="form-control form-control-sm text-center"
+                            :value="currentPage"
+                            @focus="$event.target.select()"
+                            @blur="handlePageInput($event.target.value)"
+                            @keyup.enter="handlePageInput($event.target.value); $event.target.blur()"
+                            min="1"
+                            :max="totalPages"
+                        >
+                    </li>
+                    <li class="page-item disabled">
+                         <span class="page-link">из %% totalPages %%</span>
+                    </li>
+                    <li class="page-item" :class="{ disabled: currentPage >= totalPages }">
+                        <a class="page-link" href="#" @click.prevent="nextPage()">Вперед »</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-sm w-auto">
+                    <thead class="table-dark sticky-table-header">
+                        <tr>
+                            <th scope="col" class="text-center align-middle col-select"><input class="form-check-input" type="checkbox" v-model="selectAll" @change="toggleSelectAll" title="Выбрать все видимые"></th>
+                            <th scope="col" class="col-item-name" @click="sortBy('name')" style="cursor: pointer;">Товар <span v-if="sortKey === 'name'">%% sortAsc ? '▲' : '▼' %%</span></th>
+                            <th scope="col" class="col-item-category" @click="sortBy('group_name')" style="cursor: pointer;">Категория <span v-if="sortKey === 'group_name'">%% sortAsc ? '▲' : '▼' %%</span></th>
+                            <th scope="col" class="col-quantity">К-во</th>
+                            <th scope="col" class="col-munit">Ед.Изм.</th>
+                            <th scope="col" class="col-supplier" @click="sortBy('department_name')" style="cursor: pointer;">Поставщик <span v-if="sortKey === 'department_name'">%% sortAsc ? '▲' : '▼' %%</span></th>
+                            <th scope="col" class="col-item-id">Артикул</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="(item, index) in paginatedItems" :key="item.id" :class="{ 'table-row-checked': item.checked }">
+                        <td class="align-middle text-center col-select">
+                            <input class="form-check-input" type="checkbox" :id="'itemCheck_' + item.id" aria-label="..." v-model="item.checked" @change="updateSelectAllState">
+                        </td>
+                        <td class="align-middle col-item-name">%%item.name%%</td>
+                        <td class="align-middle col-item-category">%%item.group_name%%</td>
+                        <td class="col-quantity">
+                            <input type="number" class="form-control" :id="'amount_' + item.id" v-model.number="item.amount" min="0.00" step="1" placeholder="Количество" @focus="$event.target.select()" @blur="formatAmount(item)">
+                        </td>
+                        <td class="col-munit">
+                            <select class="form-select" v-model="item.munit_id">
+                                <option v-for="munit in item.munits" :value="munit.rid">%%munit.name%%</option>
+                            </select>
+                        </td>
+                        <td class="align-middle col-supplier">%%item.department_name%%</td>
+                        <td class="align-middle col-item-id">%%item.goods_id%%</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav aria-label="Page navigation" class="mt-4 d-flex justify-content-center" v-if="totalPages > 1">
+                <ul class="pagination">
+                    <li class="page-item" :class="{ disabled: currentPage === 1 }">
+                        <a class="page-link" href="#" @click.prevent="prevPage()">« Назад</a>
+                    </li>
+                    <li class="page-item pagination-input-container">
+                        <input 
+                            type="number" 
+                            class="form-control form-control-sm text-center"
+                            :value="currentPage"
+                            @focus="$event.target.select()"
+                            @blur="handlePageInput($event.target.value)"
+                            @keyup.enter="handlePageInput($event.target.value); $event.target.blur()"
+                            min="1"
+                            :max="totalPages"
+                        >
+                    </li>
+                    <li class="page-item disabled">
+                         <span class="page-link">из %% totalPages %%</span>
+                    </li>
+                    <li class="page-item" :class="{ disabled: currentPage >= totalPages }">
+                        <a class="page-link" href="#" @click.prevent="nextPage()">Вперед »</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="universal-sticky-panel">
+            <div class="p-2">
+                <button type="button" class="btn btn-secondary w-100 btn-lg" @click="order">
+                    Заказать
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script type='text/javascript' src="{{ url_for('static', filename='js/order.js') }}"></script>
+{% endblock %}

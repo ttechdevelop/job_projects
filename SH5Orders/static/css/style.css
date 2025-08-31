@@ -1,0 +1,908 @@
+/* Custom CSS for a Clean, Polished, iOS-like Theme */
+
+/* Define CSS variables for our new palette */
+:root {
+    /* Base Colors */
+    --main-bg: #FFFFFF; /* Pure white for backgrounds */
+    --body-bg: #F8F9FA; /* Very light, almost white gray for overall page background */
+    --border-light: #E9ECEF; /* Very subtle light gray for table borders, light separators */
+    --border-medium: #DEE2E6; /* Standard gray for main borders, dividers */
+    --text-primary: #212529; /* Dark text for main content */
+    --text-secondary: #6C757D; /* Muted text for secondary info, labels */
+    --placeholder-color: #ADB5BD; /* Light gray for input placeholders */
+
+    /* Accent Colors - Clean, Modern, iOS-like */
+    --accent-blue-primary: #007AFF; /* Official iOS blue */
+    --accent-blue-dark: #005AAB;   /* Darker for hover */
+    --accent-blue-light: #34AADC;  /* A complementary brighter blue for specific uses like links */
+    --accent-blue-highlight: rgba(0, 122, 255, 0.2); 
+
+    --accent-green-primary: #34C759; /* Official iOS green */
+    --accent-green-dark: #2BB54E;   /* Darker for hover */
+    --accent-green-lighter: rgba(52, 199, 89, 0.08); /* Very subtle transparent green */
+
+    --accent-red-primary: #FF3B30; /* Official iOS red */
+    --accent-red-dark: #E62A22;    /* Darker for hover */
+    --accent-red-lighter: rgba(255, 59, 48, 0.08); /* Very subtle transparent red */
+
+    /* Shadows - Soft, diffused, not "bulky" */
+    --shadow-xs: 0 1px 2px rgba(0,0,0,0.05); /* Extra small */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1); /* Small, common for buttons */
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08); /* Medium for cards */
+    --shadow-lg: 0 10px 20px rgba(0,0,0,0.15); /* Larger for modals, popovers */
+    --shadow-inset: inset 0 1px 2px rgba(0,0,0,0.06); /* Subtle inner shadow */
+
+    /* Bootstrap variable overrides for consistency */
+    --bs-body-bg: var(--body-bg);
+    --bs-body-color: var(--text-primary);
+}
+
+/* Global reset for overflow-x on body to prevent horizontal scrolling */
+html {
+    height: 100%;
+}
+body {
+    min-height: 100%;
+    overflow-x: hidden;
+    position: relative;
+
+    font-family: 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* General Link Styling */
+a {
+    color: var(--accent-blue-primary);
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+a:hover {
+    color: var(--accent-blue-dark);
+    text-decoration: underline;
+}
+
+/* Main Content Wrapper - Clean Card */
+.main-content-card {
+    background-color: var(--main-bg);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-md);
+    padding: 1.5rem;
+    border: 1px solid var(--border-medium);
+}
+
+/* Navbar Customization */
+.navbar {
+    background-color: var(--main-bg) !important;
+    border-bottom: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-xs);
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    z-index: 1030;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+    color: var(--accent-blue-primary);
+}
+
+.dropdown-menu {
+    background-color: var(--main-bg);
+    border-color: var(--border-medium);
+    box-shadow: var(--shadow-lg);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0;
+    max-width: 90vw; /* Max width relative to viewport width */
+    min-width: 100px; /* Ensure it's not too small */
+}
+.dropdown-item {
+    color: var(--text-primary);
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    padding: 0.75rem 1.25rem;
+}
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--accent-blue-lighter);
+    color: var(--text-primary);
+}
+.dropdown-divider {
+    border-top-color: var(--border-medium);
+    margin: 0.5rem 0;
+}
+.dropdown-divider {
+    border-top-color: var(--border-medium);
+    margin: 0.5rem 0;
+}
+
+/* Base Button Styling (Flat design with subtle shadows) */
+.btn-base {
+    border-radius: 0.5rem; /* Slightly more rounded */
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    text-shadow: none; /* No text shadow unless specifically added */
+    border: 1px solid transparent; /* Default transparent border */
+    transition: all 0.2s ease-in-out, transform 0.1s ease-out; /* Faster transitions */
+    box-shadow: var(--shadow-sm); /* Subtle initial shadow for all primary buttons */
+    background-image: none; /* No gradient by default for base */
+}
+
+.btn-base:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15); /* Slightly more pronounced on hover */
+    transform: translateY(-1px); /* Subtle lift */
+}
+
+.btn-base:active {
+    box-shadow: var(--shadow-inset); /* Pressed effect with inner shadow */
+    transform: translateY(0);
+}
+/* No ::before for base buttons for clean iOS look */
+
+
+/* Specific Button Classes (copying properties from btn-base and adding colors) */
+.btn-secondary { /* Main Blue Button */
+    color: white;
+    background-color: var(--accent-blue-primary);
+    border-color: var(--accent-blue-primary);
+    /* Copied from .btn-base */
+    border-radius: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    text-shadow: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out, transform 0.1s ease-out;
+    box-shadow: var(--shadow-sm);
+    background-image: none;
+}
+
+.btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-blue-dark);
+    border-color: var(--accent-blue-dark);
+    /* Copied from .btn-base:hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+
+.btn-secondary:hover::before {
+    opacity: 0;
+}
+
+.btn-secondary:active {
+    /* Copied from .btn-base:active */
+    box-shadow: var(--shadow-inset);
+    transform: translateY(0);
+}
+.btn-secondary:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 122, 255, 0.25);
+}
+
+
+.btn-custom-success { /* Green Button */
+    color: white;
+    background-color: var(--accent-green-primary);
+    border-color: var(--accent-green-primary);
+    /* Copied from .btn-base */
+    border-radius: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    text-shadow: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out, transform 0.1s ease-out;
+    box-shadow: var(--shadow-sm);
+    background-image: none;
+}
+.btn-custom-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.btn-custom-success:hover {
+    background-color: var(--accent-green-dark);
+    border-color: var(--accent-green-dark);
+    /* Copied from .btn-base:hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+
+.btn-custom-success:hover::before {
+    opacity: 0;
+}
+
+.btn-custom-success:active {
+    /* Copied from .btn-base:active */
+    box-shadow: var(--shadow-inset);
+    transform: translateY(0);
+}
+.btn-custom-success:focus {
+    box-shadow: 0 0 0 0.25rem rgba(52, 199, 89, 0.25);
+}
+
+.btn-custom-danger { /* Red Button */
+    color: white;
+    background-color: var(--accent-red-primary);
+    border-color: var(--accent-red-primary);
+    /* Copied from .btn-base */
+    border-radius: 0.5rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+    text-shadow: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out, transform 0.1s ease-out;
+    box-shadow: var(--shadow-sm);
+    background-image: none;
+}
+.btn-custom-danger::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.btn-custom-danger:hover {
+    background-color: var(--accent-red-dark);
+    border-color: var(--accent-red-dark);
+    /* Copied from .btn-base:hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+
+.btn-custom-danger:hover::before {
+    opacity: 0;
+}
+
+.btn-custom-danger:active {
+    /* Copied from .btn-base:active */
+    box-shadow: var(--shadow-inset);
+    transform: translateY(0);
+}
+.btn-custom-danger:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 59, 48, 0.25);
+}
+
+.btn-sm {
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.4rem;
+    font-weight: 500;
+}
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+}
+
+/* Light button for specific cases (e.g., table list items, edit icon) */
+.btn-light {
+    background-color: var(--main-bg) !important;
+    border: 1px solid var(--border-medium);
+    color: var(--text-secondary);
+    transition: all 0.2s ease-in-out;
+    border-radius: 0.4rem;
+    font-weight: normal;
+    box-shadow: var(--shadow-xs);
+}
+.btn-light:hover {
+    background-color: var(--accent-blue-lighter) !important;
+    border-color: var(--accent-blue-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-sm);
+}
+.btn-light:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 122, 255, 0.25);
+    border-color: var(--accent-blue-primary);
+}
+.btn-light:active {
+    box-shadow: var(--shadow-inset);
+}
+
+
+/* Form Control Customization */
+.form-control, .form-select {
+    border-color: var(--border-medium);
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border-radius: 0.4rem;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-inset);
+    box-sizing: border-box; /* Ensure padding/border are included in width/height */
+    /* NEW: Prevent text wrapping in single-line inputs if content is longer than field */
+    white-space: nowrap; /* Keep text on one line */
+    overflow: hidden;    /* Hide overflowing text */
+    text-overflow: ellipsis; /* Add ellipsis for overflowed text */
+}
+.form-control::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--accent-blue-primary);
+    box-shadow: 0 0 0 0.25rem rgba(0, 122, 255, 0.25);
+    background-color: var(--main-bg);
+}
+.form-label {
+    margin-bottom: .4rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.comment-textarea {
+    white-space: pre-wrap; /* Allows text to wrap and respects newlines */
+    overflow-y: auto;      /* Adds a vertical scrollbar ONLY when content overflows */
+    resize: vertical;      /* Allows the user to manually resize the textarea vertically */
+    min-height: calc(1.5em * 5 + 0.75rem + 2px); /* Calculates height for ~5 rows */
+}
+
+.table {
+    --bs-table-bg: var(--main-bg);
+    --bs-table-color: var(--text-primary);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-md);
+}
+.table-striped > tbody > tr > * {
+    background-color: var(--main-bg);
+}
+.table tbody tr td {
+    border-bottom: 1px solid var(--border-light);
+    padding: 0.8rem 0.75rem;
+}
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+.table-dark {
+    --bs-table-bg: var(--accent-blue-primary);
+    --bs-table-color: var(--main-bg);
+    background-color: var(--accent-blue-primary);
+    border-bottom: 1px solid var(--accent-blue-dark);
+    font-weight: 600;
+    text-shadow: none;
+}
+.table thead th {
+    padding: 0.9rem 0.75rem;
+    vertical-align: middle;
+    white-space: normal;
+}
+.table-hover > tbody > tr:hover > * {
+    background-color: var(--accent-blue-highlight) !important;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+.table-row-checked > td {
+    background-color: var(--accent-blue-highlight) !important;
+}
+
+/* Accordion Customization */
+.accordion-item {
+    border: 1px solid var(--border-medium);
+    margin-bottom: 0.75rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.accordion-button {
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    border: none;
+    transition: all 0.2s ease-in-out;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    position: relative;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-xs);
+}
+
+/* Active Accordion Header */
+.accordion-button:not(.collapsed) {
+    background-color: var(--accent-blue-primary);
+    color: var(--main-bg);
+    box-shadow: var(--shadow-inset);
+    border-bottom: 1px solid var(--accent-blue-dark);
+    text-shadow: none;
+    border-radius: 0.75rem 0.75rem 0 0;
+    background-image: none;
+}
+
+.accordion-button:not(.collapsed)::after {
+    filter: invert(1) grayscale(1) brightness(2);
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 122, 255, 0.25);
+    border-color: var(--accent-blue-primary);
+}
+.accordion-body {
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    border-top: 1px solid var(--border-medium);
+    padding: 1.5rem;
+}
+
+/* Spinner Overlay */
+.spinner-container {
+    position: relative;
+    min-height: 100px;
+}
+.spinner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border-radius: inherit;
+}
+.spinner-border {
+    color: var(--accent-blue-primary) !important;
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.35em;
+}
+
+
+/* Modal Customization */
+.modal-content {
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+    border-radius: 0.8rem;
+    box-shadow: var(--shadow-lg);
+    border: none;
+}
+.modal-header {
+    border-bottom: 1px solid var(--border-medium);
+    padding: 1rem 1.5rem;
+}
+.modal-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.15rem;
+}
+.modal-body {
+    padding: 1.5rem;
+}
+.modal-footer {
+    border-top: 1px solid var(--border-medium);
+    padding: 0.8rem 1.5rem;
+}
+.modal .btn-close {
+    filter: none;
+    color: var(--text-secondary);
+    opacity: 0.7;
+    transition: opacity 0.2s ease-in-out;
+}
+.modal .btn-close:hover {
+    opacity: 1;
+}
+
+/* Login Page Specific Styling - Github/iOS Inspired */
+.login-container {
+    /* Full viewport height handled by html/body, no min-height here */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--body-bg);
+    /* No padding here, let login-box handle margins */
+}
+
+.login-box {
+    background-color: var(--main-bg) !important;
+    padding: 2rem;
+    border-radius: 0.8rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-medium);
+    max-width: 300px;
+    width: 100%;
+    /* margin: auto; - Removed for absolute positioning */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -60%); /* Lifted slightly more consistently */
+    box-sizing: border-box;
+}
+.login-box h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1.75rem !important;
+    color: var(--text-primary);
+}
+.login-box .btn-secondary {
+    margin-top: 1.25rem;
+}
+.login-box .form-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* List group within tables (for user templates) */
+.list-group-flush .list-group-item {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Ensure inner buttons occupy full width and have proper spacing/hover effects */
+.list-group-flush .list-group-item .btn.btn-light {
+    padding: 0.25rem 0.5rem;
+    margin-bottom: 0.15rem;
+    border: 1px solid var(--border-light);
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.list-group-flush .list-group-item .btn.btn-light:hover {
+    background-color: var(--accent-blue-lighter) !important;
+    border-color: var(--accent-blue-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-xs);
+}
+
+
+/* Pencil icon styling */
+.btn-light img[src*="pencil-square.svg"] {
+    filter: invert(0.4) grayscale(100%) brightness(0.7);
+    transition: filter 0.2s ease-in-out;
+}
+.btn-light:hover img[src*="pencil-square.svg"] {
+    filter: invert(24%) sepia(98%) saturate(1637%) hue-rotate(190deg) brightness(90%) contrast(100%);
+}
+
+
+/* NEW: Specific styles for the "Заказчик" form to prevent horizontal scaling */
+.form-section-fixed-width {
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    min-width: 280px;
+}
+.input-group-text.form-field-label {
+    flex: 0 0 auto;
+    min-width: 100px;
+    text-align: left;
+    white-space: normal;
+    word-break: break-word;
+    padding: 0.375rem 0.75rem;
+}
+.input-group .form-control.text-truncate {
+    flex: 1 1 auto;
+    min-width: 100px;
+}
+.input-group .form-control:not(.text-truncate) {
+    flex: 1 1 auto;
+    min-width: 100px;
+}
+
+/* ============================================= */
+/* == STICKY PANELS LOGIC (Desktop & Mobile)  == */
+/* ============================================= */
+
+/* --- Panel that is sticky ONLY on DESKTOP --- */
+@media (min-width: 768px) {
+    .desktop-sticky-panel {
+        position: sticky;
+        bottom: 0;
+        z-index: 10;
+    }
+    
+    .desktop-sticky-panel .main-content-card {
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* --- Panel that is sticky on ALL SIZES --- */
+.universal-sticky-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    
+    background-color: var(--body-bg);
+    border-top: 1px solid var(--border-medium);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 1020;
+}
+.body-with-sticky-footer {
+    padding-bottom: 90px;
+}
+
+/* ============================================= */
+/* == ALL OTHER MOBILE-SPECIFIC STYLES (< 768px) == */
+/* ============================================= */
+@media (max-width: 767.98px) {
+    
+    /* --- ОБЩИЕ МОБИЛЬНЫЕ СТИЛИ --- */
+    .main-content-card {
+        padding: 0.75rem;
+    }
+    .accordion-button {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.95rem;
+    }
+    .accordion-body {
+        padding: 0.9rem;
+    }
+    .login-box {
+        padding: 1.25rem;
+        max-width: 260px;
+        transform: translate(-50%, -68%);
+    }
+    .login-box h2 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem !important;
+    }
+    .modal-header, .modal-body, .modal-footer {
+        padding: 0.8rem;
+    }
+    .btn-sm {
+        padding: 0.3rem 0.6rem;
+    }
+    .dropdown-menu {
+        max-width: calc(100vw - 2rem);
+        padding: 0.4rem 0;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        transform: translateX(0) !important;
+    }
+    .dropdown-item {
+        padding: 0.6rem 0.8rem;
+    }
+    .form-control-sm, .form-control {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.85rem;
+    }
+    .form-section-fixed-width {
+        margin-left: -0.75rem;
+        margin-right: -0.75rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .form-section-fixed-width > div {
+        min-width: 260px;
+    }
+    .form-section-fixed-width .input-group-text.form-field-label {
+        min-width: 90px;
+        font-size: 0.85rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* === УЛУЧШЕННАЯ АДАПТАЦИЯ ТАБЛИЦ (ФИНАЛЬНАЯ ВЕРСИЯ) === */
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table {
+        font-size: 0.9rem;
+    }
+
+    /* 
+    1. БАЗОВЫЕ СТИЛИ ДЛЯ ВСЕХ ЯЧЕЕК.
+    Самое главное: убираем отсюда 'white-space'.
+    */
+    .table thead th,
+    .table tbody td {
+        padding: 0.5rem 0.4rem;
+        vertical-align: middle;
+    }
+
+    /* --- Стили для конкретных колонок по классам --- */
+
+    /* 
+    2. КОЛОНКИ, КОТОРЫЕ НЕ ДОЛЖНЫ ПЕРЕНОСИТЬСЯ.
+    Явно запрещаем перенос для чисел, коротких кодов и т.д.
+    */
+    .col-number,
+    .col-select,
+    .col-item-id,
+    .col-quantity,
+    .col-munit,
+    .col-actions {
+        white-space: nowrap;
+    }
+
+    /* 
+    3. КОЛОНКИ, КОТОРЫЕ ДОЛЖНЫ ПЕРЕНОСИТЬСЯ.
+    Явно разрешаем перенос для длинного текста.
+    */
+    .col-item-name, 
+    .col-item-category,
+    .col-supplier {
+        white-space: normal;
+    }
+
+    /* 
+    4. ЗАДАЕМ ШИРИНУ.
+    */
+
+    /* Колонки с иконками или номерами */
+    .col-select, .col-number, .col-actions {
+        width: 1%;
+        text-align: center;
+    }
+    .col-select .form-check-input {
+        width: 1.5rem;
+        height: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* Колонки с данными */
+    .col-item-id { min-width: 80px; } /* Артикул */
+    .col-quantity { min-width: 70px; max-width: 90px; } /* К-во */
+    .col-munit { min-width: 150px; } /* Ед. Изм. */
+
+    /* Колонки с длинным текстом */
+    .col-item-name { min-width: 80px; } /* Товар */
+    .col-item-category { min-width: 80px; } /* Категория */
+    .col-supplier { min-width: 200px; } /* Поставщик */
+}
+
+/* ============================================= */
+/* == STICKY TABLE HEADER                       == */
+/* ============================================= */
+
+/*
+  This class makes the table header (thead) sticky within its scrollable container.
+  It works on all screen sizes where the container is scrollable.
+*/
+.sticky-table-header th {
+    position: -webkit-sticky; /* For Safari */
+    position: sticky;
+    top: 0; /* On desktop, it sticks to the top of its container */
+    z-index: 2;
+    
+    /* Re-assert background color to prevent transparency issues during scroll */
+    background-color: var(--accent-blue-primary);
+}
+
+@media (max-width: 767.98px) {
+    .sticky-table-header th {
+        top: 0px; 
+    }
+}
+
+/* ============================================= */
+/* == PAGINATION INPUT STYLING                  == */
+/* ============================================= */
+
+.pagination-input-container {
+    margin: 0 5px; /* Add some space around the input */
+}
+
+.pagination-input-container .form-control {
+    width: 60px; /* Set a fixed width for the input */
+    height: calc(1.5em + 0.5rem + 2px); /* Match Bootstrap's sm button height */
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+    border-radius: var(--bs-pagination-border-radius);
+    border: var(--bs-pagination-border-width) solid var(--bs-pagination-border-color);
+}
+
+/* Optional: remove the number input spinner arrows */
+.pagination-input-container input[type='number']::-webkit-inner-spin-button,
+.pagination-input-container input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.pagination-input-container input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ============================================= */
+/* == TABLE CONTROLS PANEL STYLING              == */
+/* ============================================= */
+
+.table-controls-panel {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* Три колонки: левая и правая растягиваются, центральная - по контенту */
+    gap: 1rem; /* Отступ между колонками */
+    align-items: center; /* Выравнивание по вертикали */
+}
+
+.table-controls-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start; /* Элементы прижаты к левому краю */
+}
+
+.table-controls-center {
+    justify-self: center; /* Центрируем содержимое этой ячейки грида */
+}
+
+.table-controls-right {
+    display: flex;
+    justify-content: flex-end; /* Элементы прижаты к правому краю */
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 992px) {
+    .table-controls-panel {
+        grid-template-columns: 1fr; /* Все в одну колонку */
+        justify-items: center; /* Центрируем все элементы */
+    }
+
+    .table-controls-left, 
+    .table-controls-right {
+        justify-content: center; /* Центрируем группы фильтров */
+        width: 100%;
+    }
+}
+
+/* ============================================= */
+/* == AUTOCOMPLETE COMPONENT STYLING            == */
+/* ============================================= */
+
+.autocomplete-container {
+    position: relative;
+}
+
+.autocomplete-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1050; /* Должен быть выше других элементов */
+    max-height: 200px; /* Ограничиваем высоту списка */
+    overflow-y: auto; /* Добавляем скролл, если элементов много */
+    border: 1px solid var(--border-medium);
+    border-top: none;
+    border-radius: 0 0 0.5rem 0.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.autocomplete-results .list-group-item {
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--main-bg);
+    color: var(--text-primary);
+}
+
+.autocomplete-results .list-group-item.active,
+.autocomplete-results .list-group-item:hover {
+    background-color: var(--accent-blue-primary);
+    color: white;
+    border-color: var(--accent-blue-primary);
+}

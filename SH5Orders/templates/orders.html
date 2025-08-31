@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Заявки
+{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block body %}
+    <div id="orders" class="spinner-container">
+        <div class="spinner-overlay" v-show="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Загрузка...</span>
+            </div>
+        </div>
+
+        <div v-show="!loading">
+            <h3 class="mb-3">Заявки</h3>
+            <div class="table-responsive">
+                <table class="table table-hover mt-2">
+                    <thead class="table-dark">
+                    <tr>
+                        <th scope="col" class="text-center">N</th>
+                        <th scope="col">Заявка</th>
+                        <th scope="col">Заказчик</th>
+                        <th scope="col">Поставщик</th>
+                        <th scope="col">Дата</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="(order, index) in orders" :key="order.id">
+                        <td class="text-center align-middle">%%(index+1)+(page_data.number-1)*page_data.paginator.per_page_limit%%</td>
+                        <td class="align-middle">
+                            <button
+                                    type="button"
+                                    class="btn btn-light btn-sm"
+                                    @click="get_order(order.rid)"
+                            >
+                                %%order.rid%%
+                            </button>
+                        </td>
+                        <td class="align-middle">%%order.department_name%%</td>
+                        <td class="align-middle">%%order.agent_name%%</td>
+                        <td class="align-middle">%%order.date%%</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav aria-label="Page navigation" class="mt-4 d-flex justify-content-center" v-if="page_data.paginator.total_pages > 1">
+                <ul class="pagination">
+                    <li class="page-item" :class="{ disabled: page_data.number === 1 }">
+                        <a class="page-link" href="#" @click.prevent="changePage(1)" aria-label="First">
+                            «
+                        </a>
+                    </li>
+                    <li class="page-item" :class="{ disabled: page_data.number === 1 }">
+                        <a class="page-link" href="#" @click.prevent="changePage(page_data.number - 1)" aria-label="Previous">
+                            ‹
+                        </a>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Стр. %%page_data.number%% из %%page_data.paginator.total_pages%%</span>
+                    </li>
+                    <li class="page-item" :class="{ disabled: page_data.number >= page_data.paginator.total_pages }">
+                        <a class="page-link" href="#" @click.prevent="changePage(page_data.number + 1)" aria-label="Next">
+                            ›
+                        </a>
+                    </li>
+                    <li class="page-item" :class="{ disabled: page_data.number >= page_data.paginator.total_pages }">
+                        <a class="page-link" href="#" @click.prevent="changePage(page_data.paginator.total_pages)" aria-label="Last">
+                            »
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+
+        <!-- Order Detail Modal -->
+        <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content" v-if="selectedOrder">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">Детали заявки № %% selectedOrder.rid %%</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Поставщик:</strong> %% selectedOrder.department_name %%</p>
+                                <p class="mb-1"><strong>Заказчик:</strong> %% selectedOrder.agent_name %%</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>Дата:</strong> %% selectedOrder.doc_date %%</p>
+                                <p class="mb-1"><strong>Место реализации:</strong> %% selectedOrder.place_name %%</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-striped table-sm">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Артикул</th>
+                                        <th scope="col">Товар</th>
+                                        <th scope="col" class="text-end">К-во</th>
+                                        <th scope="col">Ед. изм.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="good in selectedOrder.goods" :key="good.id">
+                                        <td>%% good.rid %%</td>
+                                        <td>%% good.name %%</td>
+                                        <td class="text-end">%% good.quantity %%</td>
+                                        <td>%% good.measure_name %%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block page_scripts %}
+    <script type='text/javascript' src="{{ url_for('static', filename='js/orders.js') }}"></script>
+{% endblock %}

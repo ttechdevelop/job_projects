@@ -1,0 +1,9 @@
+/Config.ini
+/docs/
+/log/
+/venv
+/__pycache__
+sh5api.db
+settings.db
+/docs
+/upload

@@ -1,0 +1,28 @@
+1. Инициализация venv
+python -m venv .venv
+
+
+2. Активация
+
+# Для Windows PowerShell
+.\venv\Scripts\Activate.ps1
+
+# Для Windows CMD
+.\venv\Scripts\activate.bat
+
+# Для macOS/Linux
+source .venv/bin/activate
+
+
+3. Установить зависимости
+pip install -r requirements.txt
+
+
+4. Запустить приложение
+python main.py
+
+
+
+БД есть в репозитории, но на случай если бд пропала создается новая и применяются прописанные миграции
+
+python migrate.py

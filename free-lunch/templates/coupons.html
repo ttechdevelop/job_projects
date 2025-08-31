@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="cabinet-container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Мои купоны</h2>
+        <a href="{{ url_for('personal_cabinet') }}" class="btn btn-outline-secondary btn-sm">На главную</a>
+    </div>
+    <hr>
+    
+    <div class="coupons-list">
+{% if coupons %}
+    {% for coupon in coupons %}
+    <div class="coupon-card 
+        {% if coupon.status != 'available' %}coupon-inactive{% endif %}"
+        data-expiration-iso="{{ coupon.expiration_date_iso }}"
+        data-status="{{ coupon.status }}" {# Передаем статус для JS #}
+        id="coupon-{{ coupon.id }}">
+        
+        <div class="coupon-scrollable-content">
+            <div class="coupon-icon">
+                <div class="coupon-image-wrapper"> 
+                    <img src="{{ url_for('static', filename='img/gift-lunch.png') }}" alt="Купон">
+                </div>
+            </div>
+
+            <div class="coupon-details">
+                <div class="coupon-header">
+                    <span class="coupon-id">Купон №{{ coupon.number }}</span>
+                    {# Используем новые данные для бейджа #}
+                    <span class="badge {{ coupon.css_class }}">{{ coupon.display_text }}</span>
+                </div>
+                <div class="coupon-body">
+                    <span>Дата получения:</span>
+                    <strong>{{ coupon.date_released }}</strong>
+                    <span>Действителен до:</span>
+                    <strong>{{ coupon.expiration_date_formatted }}</strong>
+                </div>
+            </div>
+
+            <div class="coupon-timer">
+                <span class="timer-label">Осталось:</span>
+                <div class="timer-value" id="timer-value-{{ coupon.id }}">
+                    {# Таймер будет заполнен JS #}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p class="text-center">У вас пока нет доступных купонов.</p>
+{% endif %}
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const couponCards = document.querySelectorAll('.coupon-card');
+
+    function updateTimers() {
+    couponCards.forEach(card => {
+        const expirationDateISO = card.dataset.expirationIso;
+        const status = card.dataset.status;
+        const timerContainer = card.querySelector('.timer-value');
+
+        if (!timerContainer) return;
+
+        // Если статус купона НЕ 'available' (т.е. used, expired, inactive)
+        if (status !== 'available') {
+            // Вставляем заглушку "--" вместо таймера
+            timerContainer.innerHTML = `
+                <div class="timer-part">
+                    <span class="value">--</span>
+                    <span class="label">дней</span>
+                </div>
+                <div class="timer-part">
+                    <span class="value">--</span>
+                    <span class="label">часов</span>
+                </div>
+                <div class="timer-part">
+                    <span class="value">--</span>
+                    <span class="label">минут</span>
+                </div>
+            `;
+            card.classList.add('coupon-inactive');
+            return; // Завершаем обработку этой карточки
+        }
+
+        if (!expirationDateISO) return;
+
+        const expirationDate = new Date(expirationDateISO);
+        const now = new Date();
+        let diff = expirationDate - now;
+
+        if (diff <= 0) {
+            // Если купон истек, он тоже получит заглушку
+            timerContainer.innerHTML = `
+                <div class="timer-part">
+                    <span class="value">--</span>
+                    <span class="label">дней</span>
+                </div>
+                <div class="timer-part">
+                    <span class="value">--</span>
+                    <span class="label">часов</span>
+                </div>
+                <div class="timer-part">
+                    <span class="value">--</span>
+                    <span class="label">минут</span>
+                </div>
+            `;
+            card.classList.add('coupon-inactive');
+            // Обновляем, чтобы он сразу показывал "Истёк"
+            const badge = card.querySelector('.badge');
+            if (badge && !badge.classList.contains('bg-danger')) {
+                badge.className = 'badge bg-danger';
+                badge.innerText = 'Истёк';
+            }
+            return;
+        }
+        
+        // Расчет и вывод реального времени
+        let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= days * (1000 * 60 * 60 * 24);
+        let hours = Math.floor(diff / (1000 * 60 * 60));
+        diff -= hours * (1000 * 60 * 60);
+        let mins = Math.floor(diff / (1000 * 60));
+        
+        timerContainer.innerHTML = `
+            <div class="timer-part">
+                <span class="value">${String(days).padStart(2, '0')}</span>
+                <span class="label">дней</span>
+            </div>
+            <div class="timer-part">
+                <span class="value">${String(hours).padStart(2, '0')}</span>
+                <span class="label">часов</span>
+            </div>
+            <div class="timer-part">
+                <span class="value">${String(mins).padStart(2, '0')}</span>
+                <span class="label">минут</span>
+            </div>
+        `;
+    });
+}
+
+    updateTimers();
+    setInterval(updateTimers, 60000);
+});
+</script>
+{% endblock %}

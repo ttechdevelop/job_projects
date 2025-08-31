@@ -1,0 +1,14 @@
+# Игнорируем кеши Python
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/*.pyd
+
+# Игнорируем базу данных
+backend/instance/
+
+# Игнорируем экспорты
+backend/exports/
+
+# Игнорируем зависимости фронта
+frontend/node_modules/

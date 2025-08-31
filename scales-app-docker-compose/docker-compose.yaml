@@ -1,0 +1,27 @@
+services:
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: .Dockerfile
+    ports:
+      - "5000:5000" # Backend port
+    networks:
+      - app-network
+    environment:
+      - FLASK_DEBUG=1 # Enabling debug mode
+    
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: .Dockerfile
+    ports:
+      - "80:80" # Frontend port
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
+
+networks:
+  app-network:
+    driver: bridge

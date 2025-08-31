@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="app" class="cabinet-container">
+    <header class="cabinet-header">
+        <div class="info-block">
+            <label>Номер телефона:</label>
+            <div class="phone-number">{{ guest.tel }}</div>
+        </div>
+        <div class="info-block coupons">
+            <label>Доступные купоны:</label>
+            <div class="coupon-count">{{ available_coupons }}</div>
+            <small>до бесплатного ланча осталось: {{ lunches_until_coupon }}</small>
+        </div>
+    </header>
+
+    <main class="history">
+        <div class="history-header">
+            <h3>История покупок</h3>
+
+        <!-- ВРЕМЕННЫЙ ОТЛАДОЧНЫЙ БЛОК -->
+        <!-- <div style="background: #eee; padding: 10px; margin-bottom: 20px; font-family: monospace; font-size: 12px;">
+            <p><strong>Отладка:</strong></p>
+            <p><strong>Counter из БД:</strong> {{ guest.counter }}</p>
+            <p><strong>Осталось до купона (расчет):</strong> {{ lunches_until_coupon }}</p>
+            <p><strong>История ({{ purchase_history|length }} чеков):</strong></p>
+            <ul>
+            {% for purchase in purchase_history %}
+                <li>
+                    Чек от {{ purchase.date }}: {{ purchase.lunches|length }} ланч(а/ей)
+                    <ul>
+                    {% for lunch in purchase.lunches %}
+                        <li>- {{ lunch.name }} (код: {{ lunch.code }})</li>
+                    {% endfor %}
+                    </ul>
+                </li>
+            {% endfor %}
+            </ul>
+        </div> -->
+        <!-- КОНЕЦ ОТЛАДОЧНОГО БЛОКА -->
+
+
+            <!-- Блок пагинации -->
+             <div class="pagination">
+                {% if has_prev %}
+                    <a href="{{ url_for('personal_cabinet', page=page-1) }}" class="pagination-arrow">←</a>
+                {% else %}
+                    <span class="pagination-arrow disabled">←</span>
+                {% endif %}
+                
+                <span class="page-number">Стр. {{ page }}</span>
+
+                {% if has_next %}
+                    <a href="{{ url_for('personal_cabinet', page=page+1) }}" class="pagination-arrow">→</a>
+                {% else %}
+                    <span class="pagination-arrow disabled">→</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if purchase_history %}
+            <div class="history-list">
+                {% for purchase in purchase_history %}
+                <div class="history-item">
+                    <div class="dish-icons">
+                        {% for lunch in purchase.lunches %}
+                            {% for i in range(lunch.quantity) %}
+                                <span class="dish-icon" title="{{ lunch.name }}">⭐</span>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                    <div class="purchase-time">{{ purchase.time }}</div>
+                    <div class="purchase-date">{{ purchase.date }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>У вас еще не было покупок с ланчами в период проведения акции.</p>
+        {% endif %}
+    </main>
+
+    <a href="{{ url_for('logout') }}" class="logout-link">Выйти</a>
+</div>
+{% endblock %}

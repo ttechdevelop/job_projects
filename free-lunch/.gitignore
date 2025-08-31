@@ -1,0 +1,5 @@
+db_export/
+__pycache__/
+log/
+.venv/
+database.db
